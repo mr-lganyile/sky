@@ -54,6 +54,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
     );
   }
 
+  // Widget ready for close testing.
   Widget identifeirSymbolsInfo(
     int orderIndex,
     IdentifeirSymbol identifierSymbol,
@@ -105,7 +106,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
                       style: TextStyle(
                         color: MyApplication.storesTextColor,
                         fontSize: fontSize,
-                        overflow: TextOverflow.ellipsis,
+                        // overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ),
@@ -119,7 +120,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
                             style: TextStyle(
                               color: MyApplication.storesTextColor,
                               fontSize: fontSize,
-                              overflow: TextOverflow.ellipsis,
+                              // overflow: TextOverflow.ellipsis,
                             ),
                           ),
                   ),
@@ -129,7 +130,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
                 margin: EdgeInsets.only(
                   left: MediaQuery.of(context).size.width * 0.001,
                 ),
-                // note so far a maximum of 4 digits for each reaction can be displays without having any textoverflow error.
+                // note so far a maximum of 4 digits for each reaction can be displays without having any textoverflow errors.
                 child: Row(
                   children: [
                     // award
@@ -158,6 +159,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
                         color: MyApplication.storesTextColor,
                         fontWeight: identifierFontWeight,
                         fontSize: fontSize,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
 
@@ -187,6 +189,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
                         color: MyApplication.storesTextColor,
                         fontWeight: identifierFontWeight,
                         fontSize: fontSize,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
 
@@ -216,6 +219,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
                         color: MyApplication.storesTextColor,
                         fontWeight: identifierFontWeight,
                         fontSize: fontSize,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
 
@@ -241,6 +245,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
                         color: MyApplication.storesTextColor,
                         fontWeight: identifierFontWeight,
                         fontSize: fontSize,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
 
@@ -270,6 +275,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
                         color: MyApplication.storesTextColor,
                         fontWeight: identifierFontWeight,
                         fontSize: fontSize,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
 
@@ -299,6 +305,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
                         color: MyApplication.storesTextColor,
                         fontWeight: identifierFontWeight,
                         fontSize: fontSize,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
 
@@ -328,6 +335,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
                         color: MyApplication.storesTextColor,
                         fontWeight: identifierFontWeight,
                         fontSize: fontSize,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
 
@@ -357,6 +365,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
                         color: MyApplication.storesTextColor,
                         fontWeight: identifierFontWeight,
                         fontSize: fontSize,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
 
@@ -386,6 +395,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
                         color: MyApplication.storesTextColor,
                         fontWeight: identifierFontWeight,
                         fontSize: fontSize,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],
@@ -398,6 +408,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
     );
   }
 
+  // Widget ready for close testing.
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(right: 5.0, left: 5.0, top: 10.0),
@@ -435,6 +446,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
     ),
   );
 
+  // Widget ready for close testing.
   Widget heading() => Row(
     mainAxisAlignment: MainAxisAlignment.start,
     children: [
@@ -497,7 +509,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
                     fontSize: 12,
                     color: MyApplication.logoColor1,
                     decoration: TextDecoration.none,
-                    overflow: TextOverflow.ellipsis,
+                    // overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ),
@@ -519,6 +531,7 @@ class SingleClothingPostState extends State<SingleClothingPostWidget> {
     ],
   );
 
+  // Widget ready for close testing.
   Widget displayImage() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 15),

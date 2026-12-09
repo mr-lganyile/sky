@@ -25,6 +25,7 @@ final reference =
     FirebaseStorage
         //.instance.ref();
         .instanceFor(bucket: "gs://sky-4all.firebasestorage.app")
+        // .instanceFor(bucket: "gs://sky-4all.appspot.com")
         .ref();
 
 // for users but not admins (a bit complicated).
@@ -87,7 +88,7 @@ Future<String> uploadResource(
 }
 
 Future<File?> compressImage(File file) async {
-  debug.log('Before Compression ${file.lengthSync() / 1024}kb');
+  // debug.log('Before Compression ${file.lengthSync() / 1024}kb');
 
   XFile? result = (await FlutterImageCompress.compressAndGetFile(
     file.absolute.path,
@@ -97,11 +98,11 @@ Future<File?> compressImage(File file) async {
   ));
 
   if (result == null) {
-    debug.log('After Compression Result Is Null');
+    // debug.log('After Compression Result Is Null');
     return null;
   } else {
     result.length().then((value) {
-      debug.log('Result Path [After Compression] ${result.path}');
+      // debug.log('Result Path [After Compression] ${result.path}');
     });
 
     return File(result.path);
@@ -112,6 +113,7 @@ Future<String> findFullURL(String imageURL) async {
   return await reference.child(imageURL).getDownloadURL();
 }
 
+// Widget ready for close testing.
 Widget displayImage(String imageURL) {
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -142,9 +144,9 @@ Widget displayImage(String imageURL) {
               },
             );
           } else if (snapshot.hasError) {
-            debug.log(
+            /*debug.log(
               'Error Fetching Image from display image - ${snapshot.error}',
-            );
+            ); */
             return getCircularProgressBar();
           } else {
             return getCircularProgressBar();

@@ -36,6 +36,9 @@ class AlcoholPostController extends GetxController {
     required this.auth,
   });
 
+  Rx<bool> _showPostProgressBar = Rx(false);
+  bool get showPostProgressBar => _showPostProgressBar.value;
+
   static AlcoholPostController alcoholPostController = Get.find();
   UserController userController = UserController.userController;
 
@@ -501,6 +504,11 @@ class AlcoholPostController extends GetxController {
     }
   }
   // ======================What Were You Drinking? [End]======================
+
+  void setShowPostProgressBar(bool showPostProgressBar) {
+    _showPostProgressBar = Rx(showPostProgressBar);
+    update();
+  }
 
   void clear() {
     _whereWereYouText = Rx('');

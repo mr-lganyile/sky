@@ -23,6 +23,7 @@ class AlcoholPostDisplayScreen extends StatelessWidget {
       AlcoholPostController.alcoholPostController;
   late Stream<List<AlcoholPost>> postsStream;
 
+  // Widget ready for close testing.
   @override
   Widget build(BuildContext context) {
     AbstractUser? user = getCurrentlyLoggenInUser();
@@ -70,7 +71,7 @@ class AlcoholPostDisplayScreen extends StatelessWidget {
             }),
           );
         } else if (snapshot.hasError) {
-          debug.log("Error Fetching Past Post Data *** - ${snapshot.error}");
+          // debug.log("Error Fetching Past Post Data *** - ${snapshot.error}");
           return getCircularProgressBar();
         } else {
           return getCircularProgressBar();

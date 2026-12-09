@@ -22,6 +22,7 @@ class AlcoholPostCommentsWidgets extends StatelessWidget {
   AlcoholPostCommentsWidgets({Key? key, required this.postFK})
     : super(key: key);
 
+  // Widget ready for close testing.
   Widget retrieveCommentTextField(BuildContext context) {
     TextEditingController controller = TextEditingController();
     return TextField(
@@ -60,6 +61,7 @@ class AlcoholPostCommentsWidgets extends StatelessWidget {
     );
   }
 
+  // Widget ready for close testing.
   @override
   Widget build(BuildContext context) {
     return Scaffold(

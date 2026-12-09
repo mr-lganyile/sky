@@ -61,6 +61,7 @@ class SinglePastPostWidgetState extends State<SingleAlcoholPostWidget> {
     }
   }
 
+  // Widget ready for close testing.
   // 1. where were you? 2. who were you with? 3. what happened? 4. what were you drinking?
   Widget questionAndAnswerAsText(int questionNumber) {
     String question;
@@ -120,6 +121,7 @@ class SinglePastPostWidgetState extends State<SingleAlcoholPostWidget> {
     );
   }
 
+  // Widget ready for close testing.
   // 1. who were you with? 2. what were you drinking?
   Widget questionAndAnswerAsImage(int questionNumber) {
     String question;
@@ -157,6 +159,7 @@ class SinglePastPostWidgetState extends State<SingleAlcoholPostWidget> {
     );
   }
 
+  // Widget ready for close testing.
   // 1. who were you with? 2. what happened?
   Widget questionAndAnswerAsVideo(int questionNumber) {
     String question;
@@ -199,6 +202,7 @@ class SinglePastPostWidgetState extends State<SingleAlcoholPostWidget> {
     );
   }
 
+  // Widget ready for close testing.
   Widget whereWereYouWidget() {
     Widget widget = const SizedBox.shrink();
 
@@ -274,6 +278,7 @@ class SinglePastPostWidgetState extends State<SingleAlcoholPostWidget> {
     return widget;
   }
 
+  // Widget ready for close testing.
   Widget whoWereYouWithWidget() {
     Widget widget = const SizedBox.shrink();
 
@@ -290,6 +295,7 @@ class SinglePastPostWidgetState extends State<SingleAlcoholPostWidget> {
     return widget;
   }
 
+  // Widget ready for close testing.
   Widget whatHappenedWidget() {
     Widget widget = const SizedBox.shrink();
 
@@ -304,6 +310,7 @@ class SinglePastPostWidgetState extends State<SingleAlcoholPostWidget> {
     return widget;
   }
 
+  // Widget ready for close testing.
   Widget whatWereYouDrinkingWidget() {
     Widget widget = const SizedBox.shrink();
 
@@ -316,6 +323,7 @@ class SinglePastPostWidgetState extends State<SingleAlcoholPostWidget> {
     return widget;
   }
 
+  // Widget ready for close testing.
   Widget buildVideoDisplay(int questionNumberIndex) {
     Widget? widget;
     switch (questionNumberIndex) {
@@ -334,7 +342,7 @@ class SinglePastPostWidgetState extends State<SingleAlcoholPostWidget> {
                 whereWereYouVideoController!.setVolume(10);
                 whereWereYouVideoController!.setLooping(false);
 
-                debug.log('Where Were You Video Controller Initialized.');
+                // debug.log('Where Were You Video Controller Initialized.');
 
                 return VisibilityDetector(
                   key: UniqueKey(),
@@ -354,9 +362,9 @@ class SinglePastPostWidgetState extends State<SingleAlcoholPostWidget> {
                   },
                 );
               } else if (snapshot.hasError) {
-                debug.log(
+                /*debug.log(
                   'Error Fetching Where Were You Post Video - ${snapshot.error}',
-                );
+                ); */
                 return getCircularProgressBar();
               } else {
                 return getCircularProgressBar();
@@ -399,9 +407,9 @@ class SinglePastPostWidgetState extends State<SingleAlcoholPostWidget> {
                   },
                 );
               } else if (snapshot.hasError) {
-                debug.log(
+                /*debug.log(
                   'Error Fetching Post Who Were You With Video - ${snapshot.error}',
-                );
+                ); */
                 return getCircularProgressBar();
               } else {
                 return getCircularProgressBar();
@@ -445,9 +453,9 @@ class SinglePastPostWidgetState extends State<SingleAlcoholPostWidget> {
                   },
                 );
               } else if (snapshot.hasError) {
-                debug.log(
+                /*debug.log(
                   'Error Fetching What Happened Post Video - ${snapshot.error}',
-                );
+                ); */
                 return getCircularProgressBar();
               } else {
                 return getCircularProgressBar();
@@ -473,6 +481,7 @@ class SinglePastPostWidgetState extends State<SingleAlcoholPostWidget> {
     );
   }
 
+  // Widget ready for close testing.
   Widget heading() => Row(
     mainAxisAlignment: MainAxisAlignment.start,
     children: [
@@ -535,7 +544,7 @@ class SinglePastPostWidgetState extends State<SingleAlcoholPostWidget> {
                     fontSize: 12,
                     color: MyApplication.logoColor1,
                     decoration: TextDecoration.none,
-                    overflow: TextOverflow.ellipsis,
+                    // overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ),
@@ -557,6 +566,7 @@ class SinglePastPostWidgetState extends State<SingleAlcoholPostWidget> {
     ],
   );
 
+  // Widget ready for close testing.
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(right: 10.0, left: 10.0, top: 10.0),

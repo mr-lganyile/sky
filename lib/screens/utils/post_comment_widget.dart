@@ -11,6 +11,8 @@ class PostCommentWidget extends StatelessWidget {
   PostComment postComment;
 
   PostCommentWidget({required this.postComment});
+
+  // Widget ready for close testing.
   @override
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -25,12 +27,6 @@ class PostCommentWidget extends StatelessWidget {
                 future: findFullURL(postComment.imageURL),
                 builder: ((context, snapshot) {
                   if (snapshot.hasData) {
-                    /*return CircleAvatar(
-                            radius: MediaQuery.of(context).size.width * 0.09,
-                            backgroundColor: Colors.grey,
-                            backgroundImage:
-                                NetworkImage(snapshot.data as String),
-                          ); */
                     return CachedNetworkImage(
                       key: UniqueKey(),
                       fit: BoxFit.cover,
@@ -51,7 +47,7 @@ class PostCommentWidget extends StatelessWidget {
                       },
                     );
                   } else if (snapshot.hasError) {
-                    debug.log(snapshot.error.toString());
+                    // debug.log(snapshot.error.toString());
                     return getCircularProgressBar();
                   } else {
                     return getCircularProgressBar();
@@ -68,7 +64,7 @@ class PostCommentWidget extends StatelessWidget {
                       color: MyApplication.logoColor2,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      // overflow: TextOverflow.ellipsis
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
 

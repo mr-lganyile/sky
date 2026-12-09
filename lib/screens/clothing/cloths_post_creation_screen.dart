@@ -71,6 +71,7 @@ class ClothsPostCreationState extends State<ClothsPostCreationScreen> {
     return reference.child(clothsPostImageURL).getDownloadURL();
   }
 
+  // Widget ready for close testing.
   Widget showClothsPostImage(String clothsPostImageURL) {
     return FutureBuilder(
       future: retrieveGrandPriceImageURL(clothsPostImageURL),
@@ -118,9 +119,11 @@ class ClothsPostCreationState extends State<ClothsPostCreationScreen> {
       iconSize: MediaQuery.of(context).size.width * 0.15,
       icon: Icon(Icons.add_circle, color: MyApplication.attractiveColor1),
       onPressed: () async {
+        postController.setShowPostProgressBar(true);
         Future<ClothingPostStatus> status = postController.saveClothingPost();
 
         status.then((value) {
+          postController.setShowPostProgressBar(false);
           switch (value) {
             case ClothingPostStatus.loginRequired:
               getSnapbar('Error', 'Login Required');
@@ -133,7 +136,12 @@ class ClothsPostCreationState extends State<ClothsPostCreationScreen> {
               getSnapbar('Error', 'No Clothing Identified');
               break;
             default:
-              getSnapbar('Saved', 'Post Successfully Created');
+              getSnapbar(
+                'Saved',
+                'Post Successfully Created',
+                icon: Icon(Icons.save_as_outlined),
+                borderColor: MyApplication.logoColor1,
+              );
               Get.to(() => PostDisplayScreen());
           }
         });
@@ -158,6 +166,12 @@ class ClothsPostCreationState extends State<ClothsPostCreationScreen> {
             identifierIndex,
           );
           postController.updateAllowMovementOfDraggable(true);
+          getSnapbar(
+            'Note',
+            'Clothing Unpointed.',
+            icon: Icon(Icons.remove),
+            borderColor: MyApplication.logoColor1,
+          );
         }
       }
     },
@@ -202,6 +216,7 @@ class ClothsPostCreationState extends State<ClothsPostCreationScreen> {
     },
   );
 
+  // Widget ready for close testing.
   Widget clothsPostImageButtons() {
     double iconSize = MediaQuery.of(context).size.width * 0.1;
     return Row(
@@ -262,6 +277,7 @@ class ClothsPostCreationState extends State<ClothsPostCreationScreen> {
     );
   }
 
+  // Widget ready for close testing.
   // clothes identifiers [x # $ % & * @...]
   Widget draggableIdentifier(int identityIndex) {
     return Draggable(
@@ -297,19 +313,20 @@ class ClothsPostCreationState extends State<ClothsPostCreationScreen> {
         });
       },
       onDragCompleted: () {
-        debug.log('drag completed...');
+        // debug.log('drag completed...');
       },
       onDragEnd: (details) {
         if (details.wasAccepted) {
           postController.updateAllowMovementOfDraggable(false);
         }
-        debug.log('drag ended...');
+        // debug.log('drag ended...');
       },
       onDraggableCanceled: (velocity, offset) {},
       onDragUpdate: (details) {},
     );
   }
 
+  // Widget ready for close testing.
   Widget addIdentifiers() => Builder(
     builder: (context) {
       // plus one
@@ -401,7 +418,7 @@ class ClothsPostCreationState extends State<ClothsPostCreationScreen> {
 
             clothingStatus.then((value) {
               if (value == ClothingPostStatus.loginRequired) {
-                // Get.snackbar('Error', 'Login Required.');
+                // getSnapbar('Error', 'Login Required.');
                 Get.to(() => LoginWidget());
               } else if (value == ClothingPostStatus.noClothingImage) {
                 getSnapbar('Error', 'No Image Uploaded.');
@@ -412,7 +429,9 @@ class ClothsPostCreationState extends State<ClothsPostCreationScreen> {
                   'Saved',
                   'Post Successfully Created.',
                   icon: Icon(Icons.save_as_outlined),
+                  borderColor: MyApplication.logoColor1,
                 );
+                debug.log('...');
                 Get.to(() => ClothingPostDisplayScreen());
               }
             });
@@ -504,7 +523,7 @@ class ClothsPostCreationState extends State<ClothsPostCreationScreen> {
                               color: MyApplication.attractiveColor1,
                               fontWeight: identifierFontWeight,
                               fontSize: identifierFontSize - 10,
-                              overflow: TextOverflow.ellipsis,
+                              // overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           Text(
@@ -529,7 +548,7 @@ class ClothsPostCreationState extends State<ClothsPostCreationScreen> {
                               color: MyApplication.attractiveColor1,
                               fontWeight: identifierFontWeight,
                               fontSize: identifierFontSize - 10,
-                              overflow: TextOverflow.ellipsis,
+                              // overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           Text(
@@ -539,7 +558,7 @@ class ClothsPostCreationState extends State<ClothsPostCreationScreen> {
                               color: MyApplication.storesTextColor,
                               fontWeight: identifierFontWeight,
                               fontSize: identifierFontSize,
-                              overflow: TextOverflow.ellipsis,
+                              // overflow: TextOverflow.ellipsis,
                             ),
                           ),
                         ],
@@ -574,18 +593,32 @@ class ClothsPostCreationState extends State<ClothsPostCreationScreen> {
             ],
           ),
         ),
-        // Buttons [prev, refresh & next]
+        // Buttons [camera, prev, refresh, next & upload buttons]
         SizedBox(
           width: double.maxFinite,
           height: MediaQuery.of(context).size.height * 0.08,
           child: clothsPostImageButtons(),
         ),
         // Post button
-        SizedBox(
-          width: double.maxFinite,
-          height: MediaQuery.of(context).size.height * 0.08,
-          //child: postButton(),
-          child: postIcon(),
+        GetBuilder<ClothingPostController>(
+          builder: (_) {
+            return SizedBox(
+              width: double.maxFinite,
+              height: MediaQuery.of(context).size.height * 0.08,
+              //child: postButton(),
+              child: postController.showPostProgressBar
+                  ? Align(
+                      alignment: AlignmentGeometry.centerEnd,
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 5, right: 15),
+                        child: CircularProgressIndicator(
+                          color: MyApplication.logoColor2,
+                        ),
+                      ),
+                    )
+                  : postIcon(),
+            );
+          },
         ),
         SizedBox(height: 20),
       ],

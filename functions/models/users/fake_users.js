@@ -161,8 +161,8 @@ class FakeUsers {
         let reference = getFirestore().collection("users").doc(ukznUserNames[0]);
         let User = {
             userId: reference.id,
-            profileImageURL: "howard college (ukzn)/users/profile_images/+2761111111111.jpg",
-            phoneNumber: "+2761111111111",
+            profileImageURL: "howard college (ukzn)/users/profile_images/+27623456789.jpg",
+            phoneNumber: "+27623456789",
             area: {
                 townOrInstitutionFK: "4",
                 areaName: "Howard College (UKZN)-Durban-Kwa Zulu Natal-South Africa",
@@ -176,8 +176,8 @@ class FakeUsers {
         reference = getFirestore().collection("users").doc(ukznUserNames[1]);
         User = {
             userId: reference.id,
-            profileImageURL: "howard college (ukzn)/users/profile_images/+27622222222.jpg",
-            phoneNumber: "+27622222222",
+            profileImageURL: "howard college (ukzn)/users/profile_images/+27634567890.jpg",
+            phoneNumber: "+27634567890",
             area: {
                 townOrInstitutionFK: "4",
                 areaName: "Howard College (UKZN)-Durban-Kwa Zulu Natal-South Africa",
@@ -191,8 +191,8 @@ class FakeUsers {
         reference = getFirestore().collection("users").doc(ukznUserNames[2]);
         User = {
             userId: reference.id,
-            profileImageURL: "howard college (ukzn)/users/profile_images/+27633333333.jpg",
-            phoneNumber: "+27633333333",
+            profileImageURL: "howard college (ukzn)/users/profile_images/+27823456789.jpg",
+            phoneNumber: "+27823456789",
             area: {
                 townOrInstitutionFK: "4",
                 areaName: "Howard College (UKZN)-Durban-Kwa Zulu Natal-South Africa",
@@ -206,8 +206,8 @@ class FakeUsers {
         reference = getFirestore().collection("users").doc(ukznUserNames[3]);
         User = {
             userId: reference.id,
-            profileImageURL: "howard college (ukzn)/users/profile_images/+27644444444.jpg",
-            phoneNumber: "+27644444444",
+            profileImageURL: "howard college (ukzn)/users/profile_images/+27834567890.jpg",
+            phoneNumber: "+27834567890",
             area: {
                 townOrInstitutionFK: "4",
                 areaName: "Howard College (UKZN)-Durban-Kwa Zulu Natal-South Africa",
@@ -221,8 +221,8 @@ class FakeUsers {
         reference = getFirestore().collection("users").doc(ukznUserNames[4]);
         User = {
             userId: reference.id,
-            profileImageURL: "howard college (ukzn)/users/profile_images/+27655555555.jpg",
-            phoneNumber: "+27655555555",
+            profileImageURL: "howard college (ukzn)/users/profile_images/+27734567890.jpg",
+            phoneNumber: "+27734567890",
             area: {
                 townOrInstitutionFK: "4",
                 areaName: "Howard College (UKZN)-Durban-Kwa Zulu Natal-South Africa",
@@ -321,8 +321,8 @@ class FakeUsers {
         let reference = getFirestore().collection("users").doc(durbanCentralUserNames[0]);
         let User = {
             userId: reference.id,
-            profileImageURL: "durban central/users/profile_images/+27655555555.jpg",
-            phoneNumber: "+27655555555",
+            profileImageURL: "durban central/users/profile_images/+27622222222.jpg",
+            phoneNumber: "+27622222222",
             area: {
                 townOrInstitutionFK: "7",
                 areaName: "Masgrave-Durban Central-Durban-Kwa Zulu Natal-South Africa",
@@ -366,8 +366,8 @@ class FakeUsers {
         reference = getFirestore().collection("users").doc(durbanCentralUserNames[3]);
         User = {
             userId: reference.id,
-            profileImageURL: "durban central/users/profile_images/+27633333333.jpg",
-            phoneNumber: "+27622222222",
+            profileImageURL: "durban central/users/profile_images/+27655555555.jpg",
+            phoneNumber: "+27655555555",
             area: {
                 townOrInstitutionFK: "7",
                 areaName: "South Beach-Durban Central-Durban-Kwa Zulu Natal-South Africa",

@@ -70,7 +70,7 @@ class PostComment implements Comparable<PostComment> {
     if (duration.inMinutes.abs() <= 1) {
       passedTimeRepresentation = 'now';
     } else if (duration.inMinutes.abs() <= 59) {
-      passedTimeRepresentation = '${duration.inMinutes.abs()}mins';
+      passedTimeRepresentation = '${duration.inMinutes.abs()} mins';
     } else if (duration.inHours.abs() < 2) {
       passedTimeRepresentation = '1h';
     } else if (duration.inHours.abs() < 24) {
@@ -80,11 +80,11 @@ class PostComment implements Comparable<PostComment> {
     } else if (duration.inDays.abs() < 28) {
       passedTimeRepresentation = '${duration.inDays.abs() ~/ 7}w';
     } else if (duration.inDays.abs() < 365) {
-      passedTimeRepresentation = '${duration.inDays.abs() ~/ 30}mo';
+      passedTimeRepresentation = '${duration.inDays.abs() ~/ 30} mo';
     } else if (duration.inDays.abs() < 365 * 2) {
       passedTimeRepresentation = '1yr';
     } else {
-      passedTimeRepresentation = '${duration.inDays.abs() ~/ 365}yrs';
+      passedTimeRepresentation = '${duration.inDays.abs() ~/ 365} yrs';
     }
 
     return passedTimeRepresentation;

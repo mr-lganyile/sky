@@ -46,9 +46,13 @@ class PostDisplayScreen extends StatelessWidget {
                       backgroundImage: AssetImage('assets/logo.png'),
                     ),
                     applicationLegalese: 'Lealese',
-                    applicationName: 'Alco',
+                    applicationName: 'Sky',
                     applicationVersion: 'version 1.0.0',
-                    children: [Text('Cheers!!!')],
+                    children: [
+                      Text(
+                        'Sky is essentially a platform for specific post creation. The current version (v 1.0,0) support two types of posts, namely alcohol post and clothing post. When users create alcohol posts, they need to answer alcohol specific questions in a form of a text, image or video. On the other hand, when users create clothing posts they need to upload thier image and then identifeir its part of interent(e.g. shoes, hair, trauser or others) by naming a brand name together with the price that brand cost. Once a clothing post is created, other users may react to it by liking, disliking, insulting, disapproving, or reacting in a different way with a single click. For both types of posts, comments are allowed.',
+                      ),
+                    ],
                   ),
                 );
               },
@@ -145,6 +149,7 @@ class PostDisplayScreen extends StatelessWidget {
                       getSnapbar(
                         'Notification',
                         'You Have Logged Out Successfully.',
+                        borderColor: MyApplication.logoColor1,
                       );
                       Get.close(1);
                     } else {

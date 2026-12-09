@@ -79,8 +79,8 @@ class FakePosts {
 
         postCreator = {
             userId: "a9XM9iTAevdr2EvYXvR5IwBb6EC3",
-            profileImageURL: "durban central/users/profile_images/+27622222222.jpg",
-            phoneNumber: "+27622222222",
+            profileImageURL: "durban central/users/profile_images/+27655555555.jpg",
+            phoneNumber: "+27655555555",
             area: {
                 townOrInstitutionFK: "7",
                 areaName: "South Beach-Durban Central-Durban-Kwa Zulu Natal-South Africa",
@@ -141,7 +141,7 @@ class FakePosts {
         postId = reference.id;
 
         whereWereYouImageURL = '';
-        whatHappenedVideoURL = `durban central/alcohol_posts/what_happened/videos/${postId}.jpg`;
+        whatHappenedVideoURL = `durban central/alcohol_posts/what_happened/videos/${postId}.mp4`;
 
         post = {
             postId: postId,
@@ -174,7 +174,7 @@ class FakePosts {
         // UKZN
         postCreator = {
             userId: 'aHs3EWiJjPINmkj50051ij2dyLuu',
-            profileImageURL: "ukzn/users/profile_images/+27611111111.jpg",
+            profileImageURL: "howard college (ukzn)/users/profile_images/+27611111111.jpg",
             phoneNumber: "+27611111111",
             area: {
                 townOrInstitutionFK: "4",
@@ -189,7 +189,7 @@ class FakePosts {
         postId = reference.id;
 
         whereWereYouImageURL = ''
-        whoWereYouWithImageURL = `ukzn/alcohol_posts/who_were_you_with/images/${postId}.jpeg`;
+        whoWereYouWithImageURL = `howard college (ukzn)/alcohol_posts/who_were_you_with/images/${postId}.jpg`;
 
         post = {
             postId: postId,
@@ -221,7 +221,7 @@ class FakePosts {
 
         postCreator = {
             userId: 'aHs3EWiJjPINmklll051ij2dyLkN',
-            profileImageURL: "ukzn/users/profile_images/+27622222222.jpg",
+            profileImageURL: "howard college (ukzn)/users/profile_images/+27622222222.jpg",
             phoneNumber: "+27622222222",
             area: {
                 townOrInstitutionFK: "4",
@@ -236,7 +236,7 @@ class FakePosts {
         postId = reference.id;
 
         whoWereYouWithImageURL = ''
-        whatHappenedVideoURL = `ukzn/alcohol_posts/what_happened/videos/${postId}.mp4`;
+        whatHappenedVideoURL = `howard college (ukzn)/alcohol_posts/what_happened/videos/${postId}.mp4`;
 
         post = {
             postId: postId,
@@ -268,7 +268,7 @@ class FakePosts {
 
         postCreator = {
             userId: 'aHs3EWiJjPINmkj50051ij2dyLkN',
-            profileImageURL: "ukzn/users/profile_images/+27611111111.jpg",
+            profileImageURL: "howard college (ukzn)/users/profile_images/+27611111111.jpg",
             phoneNumber: "+27611111111",
             area: {
                 townOrInstitutionFK: "4",

@@ -81,6 +81,8 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
     return "$minutesString:$secondsString";
   }
 
+  // Widget ready for close testing.
+  // currently not in use.
   Widget buildPlayIcon(bool forVideo, String url) {
     return Expanded(
       child: SizedBox(
@@ -154,6 +156,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
     }
   }
 
+  // Widget ready for close testing.
   Widget whereWereYouDisplayImage() {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: horizontalImageDisplayPadding),
@@ -197,7 +200,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
     }
     // Where were you? Video Uploaded
     else if (postController.whereWereYouVideo != null) {
-      debug.log('About to display the video.');
+      // debug.log('About to display the video.');
       whereWereYouVideoController = VideoPlayerController.file(
         postController.whereWereYouVideo!,
       );
@@ -212,6 +215,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
     }
   }
 
+  // currently not in use.
   Widget whereWereYouUploadIcons() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
@@ -279,6 +283,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
     );
   }
 
+  // Widget ready for close testing.
   Widget whoWereYouWithDisplayImage() {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: horizontalImageDisplayPadding),
@@ -310,6 +315,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
     );
   }
 
+  // Widget ready for close testing.
   Widget whoWereYouWithDisplay() {
     // Who were you with? Image Uploaded
     if (postController.whoWereYouWithImage != null) {
@@ -335,6 +341,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
     }
   }
 
+  // currently not in use.
   Widget whoWereYouWithUploadIcons() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
@@ -402,6 +409,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
     );
   }
 
+  // Widget ready for close testing.
   Widget whatsHappenedDisplay() {
     // What happened? Voice Record Uploaded
     if (postController.whatHappenedVoiceRecord != null &&
@@ -424,6 +432,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
     return const SizedBox.shrink();
   }
 
+  // Widget ready for close testing.
   Widget whatWereYouDrinkingDisplayImage() {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: horizontalImageDisplayPadding),
@@ -454,6 +463,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
     );
   }
 
+  // Widget ready for close testing.
   Widget whatWereYouDrinkingDisplay() {
     // What Were You Drinking? Image Uploaded
     if (postController.whatWereYouDrinkingImage != null) {
@@ -464,6 +474,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
     }
   }
 
+  // currently not in use.
   Widget whatWereYouDrinkingUploadIcons() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
@@ -487,6 +498,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
     );
   }
 
+  // Widget ready for close testing.
   Widget alcoholPostCreationPart() => Card(
     color: Colors.black,
     child: Column(
@@ -499,13 +511,14 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
           whereWereYouController,
         ),
         const SizedBox(height: 5),
+        /*
         GetBuilder<AlcoholPostController>(
           builder: (_) {
             return whereWereYouDisplay();
           },
         ),
         // whereWereYouUploadIcons(),
-        const SizedBox(height: 5),
+        const SizedBox(height: 5), */
         SizedBox(
           child: Row(
             children: [
@@ -612,6 +625,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
     ),
   );
 
+  // Widget ready for close testing.
   Widget logo() => Container(
     height: 100,
     width: 100,
@@ -621,6 +635,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
     ),
   );
 
+  // Widget ready for close testing.
   Widget alcoholQuestions() => Container(
     margin: const EdgeInsets.symmetric(horizontal: 15),
     child: Column(
@@ -710,6 +725,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
     ),
   );
 
+  // Widget ready for close testing.
   Widget postIcon() => Align(
     alignment: AlignmentGeometry.centerEnd,
     child: IconButton(
@@ -717,6 +733,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
       iconSize: MediaQuery.of(context).size.width * 0.15,
       icon: Icon(Icons.add_circle, color: MyApplication.attractiveColor1),
       onPressed: () async {
+        postController.setShowPostProgressBar(false);
         if (whereWereYouController.text.isNotEmpty) {
           postController.clearForWhereWereYouText();
           postController.setWhereWereYouText(whereWereYouController.text);
@@ -750,63 +767,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
     ),
   );
 
-  Widget postButton() => Container(
-    width: MediaQuery.of(context).size.width,
-    height: 50,
-    margin: const EdgeInsets.symmetric(horizontal: 15),
-    decoration: BoxDecoration(
-      color: MyApplication.logoColor1,
-      borderRadius: const BorderRadius.all(Radius.circular(10)),
-    ),
-    child: InkWell(
-      onTap: () async {
-        if (whereWereYouController.text.isNotEmpty) {
-          postController.clearForWhereWereYouText();
-          postController.setWhereWereYouText(whereWereYouController.text);
-        }
-
-        if (whoWereYouWithController.text.isNotEmpty) {
-          postController.clearForWhoWereYouWithText();
-          postController.setWhoWereYouWithText(whoWereYouWithController.text);
-        }
-
-        if (whatHappenedController.text.isNotEmpty) {
-          postController.clearForWhatHappenedText();
-          postController.setWhatHappedText(whatHappenedController.text);
-        }
-
-        if (whatWereYouDrinkingController.text.isNotEmpty) {
-          postController.clearForWhatWereYouDrinkingText();
-          postController.setWhatWereYouDrinkingText(
-            whatWereYouDrinkingController.text,
-          );
-        }
-
-        // Save post
-        postController.saveAlcoholPost().then((value) {
-          if (value == AlcoholPostStatus.postSaved) {
-            // disposeVideoControllers();
-            Get.to(() => PostDisplayScreen());
-          } else if (value == AlcoholPostStatus.loginRequired) {
-            getSnapbar('Error', 'Login Required.');
-          } else if (value == AlcoholPostStatus.answerAtleastOneQuestion) {
-            getSnapbar('Error', 'Answer Atleast One Question.');
-          }
-        });
-      },
-      child: const Center(
-        child: Text(
-          'Post',
-          style: TextStyle(
-            fontSize: 16,
-            color: Colors.black,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ),
-    ),
-  );
-
+  // Widget ready for close testing.
   @override
   Widget build(BuildContext context) {
     return ListView(
@@ -818,8 +779,28 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
 
         // Create Post
         // postButton(),
-        postIcon(),
-        const SizedBox(height: 5),
+        // Post button
+        GetBuilder<AlcoholPostController>(
+          builder: (_) {
+            return SizedBox(
+              width: double.maxFinite,
+              height: MediaQuery.of(context).size.height * 0.08,
+              //child: postButton(),
+              child: postController.showPostProgressBar
+                  ? Align(
+                      alignment: AlignmentGeometry.centerEnd,
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 5, right: 15),
+                        child: CircularProgressIndicator(
+                          color: MyApplication.logoColor2,
+                        ),
+                      ),
+                    )
+                  : postIcon(),
+            );
+          },
+        ),
+        const SizedBox(height: 15),
       ],
     );
   }

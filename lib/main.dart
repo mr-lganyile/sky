@@ -103,6 +103,7 @@ Future<void> main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   ).then((value) {
     prepareControllers("gs://sky-4all.firebasestorage.app");
+    // prepareControllers("gs://sky-4all.appspot.com");
   });
   await FirebaseAppCheck.instance.activate(
     // You can also use a `ReCaptchaEnterpriseProvider` provider instance as an
@@ -122,11 +123,13 @@ Future<void> main() async {
     // 4. App Attest provider with fallback to Device Check provider (App Attest provider is only available on iOS 14.0+, macOS 14.0+)
     // appleProvider: AppleProvider.appAttest,
   );
+
   /*
   // Ideal time to initialize
   await FirebaseAuth.instance.useAuthEmulator('127.0.0.1', 9099);
   await FirebaseStorage //.instance
-      .instanceFor(bucket: "gs://alco-prod-45f94.firebasestorage.app")
+      .instanceFor(bucket: "gs://sky-4all.firebasestorage.app")
+      // .instanceFor(bucket: "gs://sky-4all.appspot.com")
       .useStorageEmulator('127.0.0.1', 9199);
   FirebaseFunctions.instance.useFunctionsEmulator('127.0.0.1', 5001);
   FirebaseFirestore.instance.useFirestoreEmulator('127.0.0.1', 8080); */

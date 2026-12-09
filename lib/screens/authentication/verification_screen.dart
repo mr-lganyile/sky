@@ -59,7 +59,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
       final auth = FirebaseAuth.instance;
       await auth.signInWithCredential(credential);
 
-      debug.log('Credentials Verified Successfully');
+      // debug.log('Credentials Verified Successfully');
 
       auth.currentUser!
           .getIdToken(true)
@@ -83,13 +83,13 @@ class _VerificationScreenState extends State<VerificationScreen> {
             Future<UserSavingStatus> savingStatus = userController.saveUser(
               /*auth.currentUser!.uid*/
             );
-            debug.log('forAdmin == false');
+            // debug.log('forAdmin == false');
 
             savingStatus.then((value) {
               if (value == UserSavingStatus.unathourized) {
-                debug.log(
+                /*debug.log(
                   'UserSavingStatus.unathourized From VerificationScreen...',
-                );
+                ); */
                 getSnapbar(
                   // backgroundColor: snackBarBackgroundColor,
                   // duration: snackBarDuration,
@@ -192,6 +192,21 @@ class _VerificationScreenState extends State<VerificationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          iconSize: 20,
+          color: MyApplication.logoColor2,
+          onPressed: (() {
+            sharedResourcesController.setShowSigninProgressBar(false);
+            sharedResourcesController.setShowLoginProgressBar(false);
+            sharedResourcesController.setShowProgressBar(false);
+            Get.back();
+          }),
+        ),
+        elevation: 0,
+      ),
       backgroundColor: Colors.black,
       body: SafeArea(
         child: SizedBox.expand(
@@ -256,58 +271,60 @@ class _VerificationScreenState extends State<VerificationScreen> {
               ),
               GetBuilder<SharedResourcesController>(
                 builder: (_) {
-                  return /*sharedResourcesController
+                  return sharedResourcesController
                           .showPhoneVerificationProgressBar
                       ? Center(
                           child: CircularProgressIndicator(
                             color: MyApplication.logoColor2,
                           ),
                         )
-                      : */ Container(
-                    width: MediaQuery.of(context).size.width,
-                    height: 60,
-                    margin: const EdgeInsets.symmetric(horizontal: 20),
-                    decoration: BoxDecoration(
-                      color: MyApplication.logoColor1,
-                      borderRadius: const BorderRadius.all(Radius.circular(10)),
-                    ),
-                    child: InkWell(
-                      onTap: () async {
-                        // Disable progress bar for the previous screen (login screen) if needed.
-                        if (sharedResourcesController.showLoginProgressBar) {
-                          sharedResourcesController.setShowLoginProgressBar(
-                            false,
-                          );
-                        }
-
-                        // Disable progress bar for the previous screen (signin screen) if needed.
-                        if (sharedResourcesController.showSigninProgressBar) {
-                          sharedResourcesController.setShowSigninProgressBar(
-                            false,
-                          );
-                        }
-
-                        // Enable progress bar for the current scree (verification screen) if needed.
-                        if (!sharedResourcesController
-                            .showPhoneVerificationProgressBar) {
-                          sharedResourcesController
-                              .setShowPhoneVerificationProgressBar(true);
-                        }
-
-                        widget.forLogin ? verifyLogin() : verifySignin();
-                      },
-                      child: const Center(
-                        child: Text(
-                          'Verify',
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: Colors.black,
-                            fontWeight: FontWeight.w700,
+                      : Container(
+                          width: MediaQuery.of(context).size.width,
+                          height: 60,
+                          margin: const EdgeInsets.symmetric(horizontal: 20),
+                          decoration: BoxDecoration(
+                            color: MyApplication.logoColor1,
+                            borderRadius: const BorderRadius.all(
+                              Radius.circular(10),
+                            ),
                           ),
-                        ),
-                      ),
-                    ),
-                  );
+                          child: InkWell(
+                            onTap: () async {
+                              // Disable progress bar for the previous screen (login screen) if needed.
+                              if (sharedResourcesController
+                                  .showLoginProgressBar) {
+                                sharedResourcesController
+                                    .setShowLoginProgressBar(false);
+                              }
+
+                              // Disable progress bar for the previous screen (signin screen) if needed.
+                              if (sharedResourcesController
+                                  .showSigninProgressBar) {
+                                sharedResourcesController
+                                    .setShowSigninProgressBar(false);
+                              }
+
+                              // Enable progress bar for the current scree (verification screen) if needed.
+                              if (!sharedResourcesController
+                                  .showPhoneVerificationProgressBar) {
+                                sharedResourcesController
+                                    .setShowPhoneVerificationProgressBar(true);
+                              }
+
+                              widget.forLogin ? verifyLogin() : verifySignin();
+                            },
+                            child: const Center(
+                              child: Text(
+                                'Verify',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
                 },
               ),
             ],

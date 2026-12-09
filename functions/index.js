@@ -34,9 +34,9 @@ const fakeUsers = new FakeUsers();
 const fakePosts = new FakePosts();
 
 
-// http://127.0.0.1:5001/sky-and-stars/africa-south1/createSupportedLocations/
-// http://127.0.0.1:5001/sky-and-stars/africa-south1/createFakeUsers
-// http://127.0.0.1:5001/sky-and-stars/africa-south1/saveFakePosts
+// http://127.0.0.1:5001/sky-4all/africa-south1/createSupportedLocations/
+// http://127.0.0.1:5001/sky-4all/africa-south1/createFakeUsers
+// http://127.0.0.1:5001/sky-4all/africa-south1/saveFakePosts
 
 
 // https://createsupportedlocations-e7pngdclvq-bq.a.run.app

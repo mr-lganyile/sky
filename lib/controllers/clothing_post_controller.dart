@@ -72,6 +72,10 @@ class ClothingPostController extends GetxController {
   Rx<File?> _clothsPostImage = Rx(null);
   File? get clothsPostImage => _clothsPostImage.value;*/
 
+  // ignore: prefer_final_fields
+  Rx<bool> _showPostProgressBar = Rx(false);
+  bool get showPostProgressBar => _showPostProgressBar.value;
+
   Rx<List<IdentifeirSymbolPosition>> _gridPositions = Rx([]);
   List<IdentifeirSymbolPosition> get gridPositions => _gridPositions.value;
 
@@ -164,19 +168,24 @@ class ClothingPostController extends GetxController {
     }
   }
 
-  void clearClothingPostReference() {
-    if (_clothingPostReference.value != null) {
-      _clothingPostReference = Rx(null);
-    }
-  }
-
   void setCurrentIdentifeirSymbol(IdentifeirSymbol? identifeirSymbol) {
     _currentIdentifeirSymbol = Rx(identifeirSymbol);
+  }
+
+  void setShowPostProgressBar(bool showPostProgressBar) {
+    _showPostProgressBar = Rx(showPostProgressBar);
+    update();
   }
 
   void addClothing() {
     if (currentIdentifeirSymbol != null) {
       clothing.addClothing(currentIdentifeirSymbol!);
+    }
+  }
+
+  void clearClothingPostReference() {
+    if (_clothingPostReference.value != null) {
+      _clothingPostReference = Rx(null);
     }
   }
 
@@ -460,6 +469,7 @@ class ClothingPostController extends GetxController {
 
       await _clothingPostReference.value!.set(clothingPost.toJson());
       clearClothingPostReference();
+      clearForNewClothing();
 
       return ClothingPostStatus.postSaved;
     }

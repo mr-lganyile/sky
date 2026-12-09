@@ -22,6 +22,7 @@ class ClothingPostCommentsWidget extends StatelessWidget {
   ClothingPostCommentsWidget({Key? key, required this.postFK})
     : super(key: key);
 
+  // Widget ready for close testing.
   Widget retrieveCommentTextField(BuildContext context) {
     TextEditingController controller = TextEditingController();
     return TextField(
@@ -60,6 +61,7 @@ class ClothingPostCommentsWidget extends StatelessWidget {
     );
   }
 
+  // Widget ready for close testing.
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -99,7 +101,7 @@ class ClothingPostCommentsWidget extends StatelessWidget {
                         PostCommentWidget(postComment: comments[index])),
                   );
                 } else if (snapshot.hasError) {
-                  debug.log('Error: ${snapshot.error.toString()} ');
+                  // debug.log('Error: ${snapshot.error.toString()} ');
                   return getCircularProgressBar();
                 } else {
                   return getCircularProgressBar();
