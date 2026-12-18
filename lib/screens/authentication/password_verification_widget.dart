@@ -70,6 +70,19 @@ class PasswordVerificationWidget extends StatelessWidget {
                         Icons.lock,
                         color: MyApplication.logoColor1,
                       ),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          color: MyApplication.logoColor1,
+                          sharedResourcesController.hidePassword
+                              ? Icons.visibility_off
+                              : Icons.visibility,
+                        ),
+                        onPressed: () {
+                          sharedResourcesController.setHidePassword(
+                            !sharedResourcesController.hidePassword,
+                          );
+                        },
+                      ),
                       labelStyle: TextStyle(
                         fontSize: 14,
                         color: MyApplication.logoColor2,
@@ -83,7 +96,7 @@ class PasswordVerificationWidget extends StatelessWidget {
                         borderSide: BorderSide(color: MyApplication.logoColor2),
                       ),
                     ),
-                    obscureText: true,
+                    obscureText: sharedResourcesController.hidePassword,
                   ),
                 ),
                 Padding(

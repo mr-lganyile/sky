@@ -100,7 +100,7 @@ class UserController extends GetxController {
     );
   }
 
-  void logoutUser() async {
+  Future<void> logoutUser() async {
     await auth.signOut();
     _currentlyLoggedInUser = Rx(null);
   }

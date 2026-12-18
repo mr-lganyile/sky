@@ -129,6 +129,26 @@ class LoginWidget extends StatelessWidget {
     ),
     child: InkWell(
       onTap: () async {
+        if (phoneNumberEditingController.text.isEmpty) {
+          getSnapbar("Error", "Ensure A Phone Number Is Entered.");
+          return;
+        }
+
+        if (phoneNumberEditingController.text.length < 10) {
+          getSnapbar('Invalid Phone Number', 'A 10-digits number is required.');
+          return;
+        }
+
+        if (!phoneNumberEditingController.text.startsWith('06') &&
+            !phoneNumberEditingController.text.startsWith('07') &&
+            !phoneNumberEditingController.text.startsWith('08')) {
+          getSnapbar(
+            'Invalid Phone Number',
+            'A South African Phone Number Start With (06, 07 or 08).',
+          );
+          return;
+        }
+
         String phoneNumber =
             '+27${phoneNumberEditingController.text.substring(1)}';
 

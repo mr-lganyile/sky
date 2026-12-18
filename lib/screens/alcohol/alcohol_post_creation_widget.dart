@@ -733,7 +733,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
       iconSize: MediaQuery.of(context).size.width * 0.15,
       icon: Icon(Icons.add_circle, color: MyApplication.attractiveColor1),
       onPressed: () async {
-        postController.setShowPostProgressBar(false);
+        postController.setShowPostProgressBar(true);
         if (whereWereYouController.text.isNotEmpty) {
           postController.clearForWhereWereYouText();
           postController.setWhereWereYouText(whereWereYouController.text);
@@ -758,6 +758,7 @@ class AlcoholPostCreationWidgetState extends State<AlcoholPostCreationWidget> {
 
         // Save post
         postController.saveAlcoholPost().then((value) {
+          postController.setShowPostProgressBar(false);
           if (value == AlcoholPostStatus.postSaved) {
             // disposeVideoControllers();
             Get.to(() => PostDisplayScreen());

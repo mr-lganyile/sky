@@ -32,12 +32,9 @@ import 'screens/utils/post_display_screen.dart';
 
   ***********Phone Numbers Start***********
    Njabulo 0835367834
-   Math tutor 0728044157
-
    Esethu 0652488394
    Mafungwashe, 0766915230
    Majali 0823201656
-   Hope  0609934978/0637395543
    Mkeboz 0658040676
    Caleka 0780789053
    wits boi sanele 0768019418
@@ -123,7 +120,6 @@ Future<void> main() async {
     // 4. App Attest provider with fallback to Device Check provider (App Attest provider is only available on iOS 14.0+, macOS 14.0+)
     // appleProvider: AppleProvider.appAttest,
   );
-
   /*
   // Ideal time to initialize
   await FirebaseAuth.instance.useAuthEmulator('127.0.0.1', 9099);
