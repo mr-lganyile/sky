@@ -24,8 +24,10 @@ class IdentifeirSymbolPosition {
 
   factory IdentifeirSymbolPosition.fromJson(Map<String, dynamic> json) =>
       IdentifeirSymbolPosition(
-        row: json['row'],
-        column: json['column'],
+        row: json['row'] is int == false || json['row'] < 0 ? 0 : json['row'],
+        column: json['column'] is int == false || json['column'] < 0
+            ? 0
+            : json['column'],
         identifeirSymbol: json['identifeirSymbol'],
       );
 }

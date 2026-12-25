@@ -67,11 +67,26 @@ class AlcoholPost extends Post implements Comparable<AlcoholPost> {
     postId: json['postId'],
     postCreator: my.User.fromJson(json['postCreator']),
     dateCreated: DateTime(
-      json['dateCreated']['year'],
-      json['dateCreated']['month'],
-      json['dateCreated']['date'],
-      json['dateCreated']['hour'],
-      json['dateCreated']['minute'],
+      json['dateCreated']['year'] is int == false ||
+              json['dateCreated']['year'] < 0
+          ? 0
+          : json['dateCreated']['year'],
+      json['dateCreated']['month'] is int == false ||
+              json['dateCreated']['month'] < 0
+          ? 1
+          : json['dateCreated']['month'],
+      json['dateCreated']['date'] is int == false ||
+              json['dateCreated']['date'] < 0
+          ? 1
+          : json['dateCreated']['date'],
+      json['dateCreated']['hour'] is int == false ||
+              json['dateCreated']['hour'] < 0
+          ? 12
+          : json['dateCreated']['hour'],
+      json['dateCreated']['minute'] is int == false ||
+              json['dateCreated']['minute'] < 0
+          ? 0
+          : json['dateCreated']['minute'],
     ),
     forTownOrInstitutionNo: json['forTownOrInstitutionNo'],
     whereWereYouText: json['whereWereYouText'],

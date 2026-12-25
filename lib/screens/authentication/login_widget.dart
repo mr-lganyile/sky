@@ -93,6 +93,22 @@ class LoginWidget extends StatelessWidget {
                     obscureText: false,
                   ),
                 ),
+                GetBuilder<SharedResourcesController>(
+                  builder: (_) {
+                    return sharedResourcesController.showLoginProgressBar
+                        ? IconButton(
+                            icon: const Icon(Icons.refresh),
+                            iconSize: blueIconsSize,
+                            color: MyApplication.backArrowColor,
+                            onPressed: (() {
+                              sharedResourcesController.setShowLoginProgressBar(
+                                false,
+                              );
+                            }),
+                          )
+                        : const SizedBox.shrink();
+                  },
+                ),
                 Padding(
                   padding: const EdgeInsets.only(
                     left: 20,
